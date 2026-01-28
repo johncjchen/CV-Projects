@@ -34,6 +34,10 @@ Available Programs:
       Track your hands and fingers for spatial control.
       Multiple modes: visualization, conductor, drawing, gestures.
 
+  [4] AR Boids
+      Augmented reality fish simulation on camera feed.
+      Fish react to your hands - flee or gather around them.
+
   [Q] Quit
 
 """)
@@ -62,7 +66,7 @@ def main():
 
     while True:
         print_menu()
-        choice = input("Enter your choice (1-3, Q to quit): ").strip().lower()
+        choice = input("Enter your choice (1-4, Q to quit): ").strip().lower()
 
         if choice == '1':
             print("\nStarting Eye Attention Tracker...")
@@ -85,12 +89,19 @@ def main():
             args = extra.split() if extra else None
             run_program("hand_conductor/main.py", args)
 
+        elif choice == '4':
+            print("\nStarting AR Boids...")
+            print("Options: --style [koi|tropical|simple|bird], --num-boids N, --fullscreen")
+            extra = input("Additional arguments (or press Enter): ").strip()
+            args = extra.split() if extra else None
+            run_program("ar_boids/main.py", args)
+
         elif choice in ('q', 'quit', 'exit'):
             print("\nGoodbye!")
             break
 
         else:
-            print("\nInvalid choice. Please enter 1, 2, 3, or Q.")
+            print("\nInvalid choice. Please enter 1-4, or Q.")
 
 
 if __name__ == "__main__":
