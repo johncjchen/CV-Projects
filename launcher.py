@@ -38,6 +38,14 @@ Available Programs:
       Augmented reality fish simulation on camera feed.
       Fish react to your hands - flee or gather around them.
 
+  [5] Face Filters
+      AR face effects - sunglasses, mustache, cat ears, and more!
+      8 different filters with real-time face tracking.
+
+  [6] Motion Art
+      Paint with colorful particle trails using your hands.
+      Rainbow, fire, sparkle, neon, watercolor, and galaxy brushes.
+
   [Q] Quit
 
 """)
@@ -66,7 +74,7 @@ def main():
 
     while True:
         print_menu()
-        choice = input("Enter your choice (1-4, Q to quit): ").strip().lower()
+        choice = input("Enter your choice (1-6, Q to quit): ").strip().lower()
 
         if choice == '1':
             print("\nStarting Eye Attention Tracker...")
@@ -96,12 +104,26 @@ def main():
             args = extra.split() if extra else None
             run_program("ar_boids/main.py", args)
 
+        elif choice == '5':
+            print("\nStarting Face Filters...")
+            print("Options: --filter N (1-8), --fullscreen, --camera N")
+            extra = input("Additional arguments (or press Enter): ").strip()
+            args = extra.split() if extra else None
+            run_program("face_filters/main.py", args)
+
+        elif choice == '6':
+            print("\nStarting Motion Art...")
+            print("Options: --brush N (1-6), --size N, --fullscreen, --no-camera")
+            extra = input("Additional arguments (or press Enter): ").strip()
+            args = extra.split() if extra else None
+            run_program("motion_art/main.py", args)
+
         elif choice in ('q', 'quit', 'exit'):
             print("\nGoodbye!")
             break
 
         else:
-            print("\nInvalid choice. Please enter 1-4, or Q.")
+            print("\nInvalid choice. Please enter 1-6, or Q.")
 
 
 if __name__ == "__main__":
